@@ -1,0 +1,7 @@
+{
+    "t1w": {
+        "datatype":"anat",
+        "suffix":"T1w" ,
+        "acquisition":".*ABCD800um$|800um$|MPRAGE1mm", "regex_search": "true"
+    }
+}
