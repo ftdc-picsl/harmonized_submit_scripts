@@ -1,0 +1,7 @@
+bids_in="/project/wolk_4/naccsc_bids/bids"
+t1pre_dir="/project/wolk_4/naccsc_bids/bids/derivatives/T1wPreprocessing_070"
+antsnetct_version="0.6.2_p01"
+antsnetct_dir="/project/wolk_4/naccsc_bids/bids/derivatives/antsnetct_${antsnetct_version//.}"
+longantsnetct_dir="/project/wolk_4/naccsc_bids/bids/derivatives/long_antsnetct_${antsnetct_version//.}"
+bids_filter="/project/wolk_4/naccsc_bids/scripts/harmonized_submit_scripts/configs/adrc_naccsc_bids_filters.json"
+preproc_acq_preference="ABCD800um,800um,MPRAGE1mm"
