@@ -7,15 +7,16 @@ if [[ $# -lt 2 ]]; then
    echo "   wraps $submit_script for FTDC-ADRC harmonized ANTsNetCT Longitudinal pipeline"
    echo "---" 
    echo "   each subject gets submitted" 
-   echo "   assumes cross-sectional ANTsnetct has run successfully"
-   echo "  " 
+   echo "---"
    echo "   config specifies antsnetct_version, antsnetct_dir, and longantsnetct_dir"
    echo "---"
    echo "   if queue specified, jobs are submitted to it. Default: ftdc_normal"
    echo "---"
    echo "Notes: "
-   echo " If any output for a subject exists in longantsnetct_dir, a longANTs job on that subject will fail. "
-   echo " This script automatically moves and archives existing output for each subject, unless the sessions in antsnetct_dir match the existing output. "
+   echo " -cross-sectional ANTsnetct must be run successfully before running longitudinal ANTs."
+   echo " -If longitudinal output for a subject already exists, ANTs will not re-run."
+   echo "   This script automatically moves and archives existing output for each subject," 
+   echo "   unless the sessions in antsnetct_dir match the existing output."
    echo " -uses ADNINormalAgingANTs as template (TEMPLATEFLOW_HOME set inside submit_antsnetct.sh)"
    echo " -uses --sst-transform=syn option"
    echo " "
@@ -75,15 +76,15 @@ cat $sublist | while read line ; do
 done
 
 
-    ${submit_script} -b "bsub -Ne -q $queue -M 24GB -cwd . " \
-        -m 16000 \
-        -n 4 \
-        -i "${antsnetct_dir}" \
-        -o "${longantsnetct_dir}" \
-        -v $antsnetct_version \
-        antsnetct \
-        $sublist \
-        -- \
-        --longitudinal \
-        --sst-transform syn \
-        --template-name ADNINormalAgingANTs
+${submit_script} -b "bsub -Ne -q $queue -cwd . " \
+    -m 16000 \
+    -n 4 \
+    -i "${antsnetct_dir}" \
+    -o "${longantsnetct_dir}" \
+    -v $antsnetct_version \
+    antsnetct \
+    $sublist \
+    -- \
+    --longitudinal \
+    --sst-transform syn \
+    --template-name ADNINormalAgingANTs
